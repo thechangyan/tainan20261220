@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12/20 行程表</title>
+<meta name="claude:search" content="12月20日（日）一日行程手機網頁，有封面行程總表（藍米色系，附五位女生與一位抱著兒子的Q版插畫）和三個分頁：添厚午餐（含地址、推薦菜色、5人點餐建議與已知菜單）、澄澄抓週派對（14:00–17:00，穿搭與脫鞋提醒、自點飲料清單、地址與停車）、奇美聖誕週末（含活動時間、已購預售票、票價、晚間節目表、美食市集、園區地圖連結、停車與從派對地點出發的路線）。底部有分頁導覽，其餘分頁為聖誕紅綠配色。">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  --bg:#fbf6ee;--card:#fff;--text:#2b2321;--sub:#7a6c66;
+  --red:#c0392b;--green:#2f6f4e;--gold:#d9a441;--line:#e6d9c8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1b1716;--card:#27211f;--text:#f4ece6;--sub:#b3a39b;--red:#e5675a;--green:#5fb58a;--gold:#e8b85a;--line:#3d3330}
+}
+:root[data-theme="dark"]{--bg:#1b1716;--card:#27211f;--text:#f4ece6;--sub:#b3a39b;--red:#e5675a;--green:#5fb58a;--gold:#e8b85a;--line:#3d3330}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;-webkit-text-size-adjust:100%;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:480px;margin:0 auto;padding:18px 16px 110px}
+.view{display:none}.view.on{display:block}
+header{text-align:center;padding:22px 12px 24px;border-radius:24px;color:#fff;margin-bottom:20px;
+  background:linear-gradient(135deg,var(--red),var(--green))}
+header .date{font-size:44px;font-weight:800;line-height:1.1}
+header .day{display:inline-block;margin-top:8px;padding:2px 14px;border-radius:999px;background:rgba(255,255,255,.22);font-size:15px;font-weight:600}
+header .sub{margin-top:10px;font-size:15px;opacity:.95}
+header.cover{background:linear-gradient(160deg,#cfe3f7,#fbf3e4);color:#2b3a55;padding-bottom:12px}
+header.cover .day{background:rgba(43,58,85,.12)}
+header.cover svg{display:block;width:100%;height:auto;margin-top:12px}
+header.s{padding:16px 12px;text-align:left}
+header.s .t{font-size:13px;opacity:.9}
+header.s .n{font-size:24px;font-weight:800}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:14.5px}
+.box.d{border:1px dashed var(--gold)}
+.box h3{margin:0 0 8px;font-size:16px;color:var(--green)}
+.box b{color:var(--red)}
+.tl{position:relative;padding-left:32px;margin:6px 0 14px}
+.tl::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:3px;background:var(--line);border-radius:3px}
+a.item{display:block;position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px;
+  color:inherit;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+a.item::before{content:"";position:absolute;left:-28px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--red)}
+a.item.g::before{background:var(--green);box-shadow:0 0 0 2px var(--green)}
+a.item.o::before{background:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.time{font-size:13.5px;font-weight:700;color:var(--red)}
+.g .time{color:var(--green)}.o .time{color:var(--gold)}
+.name{font-size:21px;font-weight:800;margin:2px 0}
+.desc{font-size:13.5px;color:var(--sub)}
+.more{float:right;font-size:13px;color:var(--green);font-weight:700;margin-top:-26px}
+.addr{display:block;margin:8px 0;padding:9px 11px;border-radius:10px;background:var(--bg);font-size:13.5px;color:var(--text);text-decoration:none}
+.addr span{display:block;color:var(--sub);font-size:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.row b{white-space:nowrap}
+.box a.btn{display:block;text-align:center;padding:11px;border-radius:12px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;margin-top:8px}
+.ok{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--green);color:#fff;font-weight:700;font-size:14px}
+.small{margin-top:6px;font-size:12px;color:var(--sub)}
+.box a{color:var(--green);font-weight:700}
+.dk{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed var(--line)}
+.dk:first-of-type{border-top:0}
+.dk .w{font-weight:800;white-space:nowrap}
+.dk .v{text-align:right;font-size:14px}
+.dk .v small{display:block;color:var(--sub);font-size:12.5px}
+.tip{display:flex;gap:10px;padding:5px 0}.tip>span{font-size:18px}
+.dish{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
+.dish:first-of-type{border-top:0}
+.dish .e{font-size:22px}
+.dish .nm{font-weight:800;font-size:15.5px}
+.dish .ds{font-size:12.5px;color:var(--sub)}
+.tag{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;background:var(--green);vertical-align:1px}
+.tag.r{background:var(--red)}.tag.o{background:var(--gold)}
+.menu h4{margin:12px 0 4px;color:var(--red);font-size:14px}
+.menu ul{margin:0;padding-left:20px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);
+  display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{display:flex;width:100%;max-width:480px}
+nav a{flex:1;text-align:center;padding:8px 2px 9px;font-size:11.5px;color:var(--sub);text-decoration:none;font-weight:600}
+nav a i{display:block;font-style:normal;font-size:20px;line-height:1.3}
+nav a.on{color:var(--red)}
+footer{text-align:center;color:var(--sub);font-size:13px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 封面 -->
+<section class="view" id="v-home">
+  <header class="cover">
+    <div class="date">12/20</div><div class="day">星期日</div>
+    <div class="sub">🎄 聚餐・抓週派對・聖誕玩樂 🎄</div>
+    <svg viewBox="0 0 340 112" role="img" aria-label="五位女生與一位抱著兒子的Q版整身插圖">
+      <defs>
+        <g id="fc" stroke="#5a4540" stroke-width="1.6" stroke-linejoin="round">
+          <circle r="20" fill="#fbe2cc"/>
+          <g stroke="none">
+            <ellipse cx="-7" cy="4" rx="2.6" ry="3.4" fill="#3a2a22"/><circle cx="-7.8" cy="2.8" r="1" fill="#fff"/>
+            <ellipse cx="7" cy="4" rx="2.6" ry="3.4" fill="#3a2a22"/><circle cx="6.2" cy="2.8" r="1" fill="#fff"/>
+            <ellipse cx="-12.5" cy="10" rx="3.5" ry="2" fill="#f4a5a0" opacity=".75"/><ellipse cx="12.5" cy="10" rx="3.5" ry="2" fill="#f4a5a0" opacity=".75"/>
+          </g>
+          <path d="M-4 11Q0 15 4 11" stroke="#d4483f" fill="none" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g id="bd" stroke="#5a4540" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M-8 50V61M8 50V61" stroke-width="7.5" fill="none"/>
+          <path d="M-8 50V61M8 50V61" stroke="#fbe2cc" stroke-width="4.8" fill="none"/>
+          <ellipse cx="-8" cy="65" rx="7" ry="3.8" fill="#fff"/><ellipse cx="8" cy="65" rx="7" ry="3.8" fill="#fff"/>
+          <path d="M-14 38H14L17 54H-17Z" style="fill:var(--p)"/>
+          <path d="M-13 18Q0 13 13 18L14 40H-14Z" style="fill:var(--d)"/>
+        </g>
+        <g id="q">
+          <path d="M-24 -2Q-25 26 -16 28H16Q25 26 24 -2Q20 -26 0 -26Q-20 -26 -24 -2Z" style="fill:var(--h)" stroke="#5a4540" stroke-width="1.6" stroke-linejoin="round"/>
+          <use href="#bd"/><use href="#fc"/>
+          <path d="M-20 5Q-23 -23 0 -23Q23 -23 20 5Q14 -9 0 -10Q-14 -9 -20 5Z" style="fill:var(--h)" stroke="#5a4540" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M-11 -16Q-4 -19 4 -17" stroke="#fff" stroke-opacity=".4" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </g>
+        <g id="w">
+          <path d="M-26 -2Q-30 38 -22 42H22Q30 38 26 -2Q21 -26 0 -26Q-21 -26 -26 -2Z" style="fill:var(--h)" stroke="#5a4540" stroke-width="1.6" stroke-linejoin="round"/>
+          <use href="#bd"/><use href="#fc"/>
+          <path d="M-20 5Q-24 -23 0 -23Q24 -23 20 5Q17 -5 9 -11Q0 -5 -9 -11Q-17 -5 -20 5Z" style="fill:var(--h)" stroke="#5a4540" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M-12 -17Q-4 -20 5 -18" stroke="#fff" stroke-opacity=".4" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </g>
+        <g id="ad" stroke-linecap="round" fill="none">
+          <path d="M-13 21Q-22 26 -20 36M13 21Q22 26 20 36" stroke="#5a4540" stroke-width="7.4"/>
+          <path d="M-13 21Q-22 26 -20 36M13 21Q22 26 20 36" stroke="#fbe2cc" stroke-width="4.8"/>
+        </g>
+        <g id="av" stroke-linecap="round" fill="none">
+          <path d="M-13 21Q-22 26 -20 36" stroke="#5a4540" stroke-width="7.4"/><path d="M-13 21Q-22 26 -20 36" stroke="#fbe2cc" stroke-width="4.8"/>
+          <path d="M13 21Q27 19 26 4M26 4L23 -6M26 4L30 -6" stroke="#5a4540" stroke-width="7.4"/>
+          <path d="M13 21Q27 19 26 4M26 4L23 -6M26 4L30 -6" stroke="#fbe2cc" stroke-width="4.8"/>
+        </g>
+        <path id="om" d="M-24 18Q-25 26 -16 28H16Q25 26 24 18Q0 24 -24 18Z" fill="#cdb48f"/>
+        <g id="dn">
+          <path d="M-6 16L0 31L6 16Z" fill="#fff"/>
+          <path d="M-4 20h8M-3 24h6M-2 28h4" stroke="#2b3a55" stroke-width="1"/>
+          <path d="M-13 18L-6 16L-1 31L-8 40M13 18L6 16L1 31L8 40" stroke="#6f93bb" fill="none" stroke-width="1.4"/>
+        </g>
+      </defs>
+      <g fill="#2b3a55" opacity=".1"><ellipse cx="36" cy="102" rx="24" ry="4"/><ellipse cx="103" cy="102" rx="24" ry="4"/><ellipse cx="170" cy="102" rx="24" ry="4"/><ellipse cx="237" cy="102" rx="24" ry="4"/><ellipse cx="304" cy="102" rx="26" ry="4"/></g>
+      <g transform="translate(36 34)"><use href="#q" style="--h:#5a3f36;--d:#34343b;--p:#8fb0d6"/><use href="#av" transform="scale(-1 1)"/></g>
+      <g transform="translate(103 34)"><use href="#w" style="--h:#1f1a1a;--d:#ecebf0;--p:#3a3a45"/><use href="#ad"/></g>
+      <g transform="translate(170 34)"><use href="#q" style="--h:#3a2f2c;--d:#9fbfe0;--p:#f3ead8"/><use href="#dn"/><use href="#om"/><use href="#av"/></g>
+      <g transform="translate(237 34)"><use href="#w" style="--h:#1f1a1a;--d:#2c3e66;--p:#a9c6e6"/><use href="#av"/></g>
+      <g transform="translate(304 34)">
+        <use href="#w" style="--h:#1f1a1a;--d:#33333a;--p:#5b7fa8"/>
+        <g stroke="#5a4540" stroke-width="1.4" stroke-linejoin="round">
+          <path d="M0 40Q9 34 18 40L17 54H1Z" fill="#8fbbe8"/>
+          <circle cx="9" cy="28" r="10.5" fill="#fbe2cc"/>
+        </g>
+        <path d="M4 20q5-7 10 0" stroke="#3b2a20" fill="none" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="5.5" cy="29" r="1.4" fill="#3a2a22"/><circle cx="12.5" cy="29" r="1.4" fill="#3a2a22"/>
+        <ellipse cx="2.5" cy="33" rx="2" ry="1.2" fill="#f4a5a0" opacity=".75"/><ellipse cx="15.5" cy="33" rx="2" ry="1.2" fill="#f4a5a0" opacity=".75"/>
+        <path d="M7 33.5Q9 36 11 33.5" stroke="#d4483f" fill="none" stroke-width="1.3" stroke-linecap="round"/>
+        <ellipse cx="8" cy="44" rx="16" ry="4.6" fill="#fbe2cc" stroke="#5a4540" stroke-width="1.4"/>
+      </g>
+    </svg>
+  </header>
+  <div class="box d"><b>給大家的話：</b>我們直接約吃午餐，讓你們睡飽一點再出門玩 💤</div>
+  <div class="tl">
+    <a class="item" href="#lunch"><div class="time">🕛 12:00</div><div class="name">添厚・暖心聚餐 🍲</div><div class="desc">中西區新美街・含推薦菜色與菜單</div><span class="more">看詳情 ›</span></a>
+    <a class="item g" href="#party"><div class="time">🕑 14:00–17:00</div><div class="name">陳沛當媽一週年-澄澄抓週大挑戰 🎈</div><div class="desc">347 星球工作室・穿米白或藍色系</div><span class="more">看詳情 ›</span></a>
+    <a class="item o" href="#chimei"><div class="time">✨ 派對結束後</div><div class="name">奇美聖誕週末</div><div class="desc">已購買預售票 ✅・感受聖誕氣氛 🎅</div><span class="more">看詳情 ›</span></a>
+  </div>
+  <div class="box">
+    <h3>📌 重點提醒</h3>
+    <div class="tip"><span>👕</span><div>歡迎穿<b>米白</b>或<b>藍</b>色系衣服</div></div>
+    <div class="tip"><span>🧦</span><div>室內需<b>脫鞋</b>，請大家穿著襪子喔！</div></div>
+    <div class="tip"><span>🅿️</span><div>抓週地點為路邊停車</div></div>
+  </div>
+  <footer>祝大家玩得開心 ❤️</footer>
+</section>
+
+<!-- 添厚 -->
+<section class="view" id="v-lunch">
+  <header class="s"><div class="t">12/20（日）🕛 12:00</div><div class="n">添厚・暖心聚餐 🍲</div></header>
+  <div class="box">
+    <h3>📍 店家資訊</h3>
+    <a class="addr" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=22.9969473,120.2004723"><span>地址（點擊開啟地圖）</span>700 臺南市中西區赤嵌里新美街 125 巷 3 號</a>
+    <div class="row"><span>📞 電話</span><a href="tel:+88662229109">06-222-9109</a></div>
+    <div class="row"><span>🕐 週日營業</span><b>11:30–14:00</b></div>
+    <div class="small">※ 米其林必比登推介的台式家常菜。據米其林指南，主廚遇大天后宮活動會店休，建議出發前打電話確認。</div>
+  </div>
+  <div class="box">
+    <h3>⭐ 推薦必點</h3>
+    <div class="dish"><span class="e">🍲</span><div><div class="nm">魷魚螺肉蒜<span class="tag r">米其林</span></div><div class="ds">經典湯品，有不同份量，5 人建議點大份</div></div></div>
+    <div class="dish"><span class="e">🥚</span><div><div class="nm">金銀蛋時蔬<span class="tag r">米其林</span></div><div class="ds">外觀樸實，風味層次豐富</div></div></div>
+    <div class="dish"><span class="e">🥬</span><div><div class="nm">台味扁魚白菜<span class="tag">食尚推薦</span></div><div class="ds">白菜脆口鮮甜，搭配蝦米與菇類</div></div></div>
+    <div class="dish"><span class="e">🍚</span><div><div class="nm">麻油雞米糕<span class="tag">食尚推薦</span></div><div class="ds">米粒軟透，麻油香氣十足</div></div></div>
+    <div class="dish"><span class="e">🍳</span><div><div class="nm">豬肉蛋炒飯<span class="tag o">網友評論</span></div><div class="ds">Google 評論常被提到</div></div></div>
+    <div class="dish"><span class="e">🍮</span><div><div class="nm">日式玉子豆腐<span class="tag o">網友評論</span></div><div class="ds">Google 評論常被提到</div></div></div>
+    <div class="dish"><span class="e">🍵</span><div><div class="nm">自製菊花茶<span class="tag r">米其林</span></div><div class="ds">可點一壺配餐</div></div></div>
+  </div>
+  <div class="box d">
+    <h3>🍽️ 5 人點餐建議</h3>
+    魷魚螺肉蒜（大）1、金銀蛋時蔬 1、台味扁魚白菜 1、日式玉子豆腐 1、麻油雞米糕 1、豬肉蛋炒飯 1、菊花茶 1 壺。
+    <div class="small">有網友覺得份量偏小，主食可以多點一點，不夠再加。</div>
+  </div>
+  <div class="box menu">
+    <h3>📖 菜單（已知菜色）</h3>
+    <h4>湯品</h4><ul><li>魷魚螺肉蒜</li></ul>
+    <h4>蔬菜・小菜</h4><ul><li>金銀蛋時蔬</li><li>台味扁魚白菜</li><li>日式玉子豆腐</li></ul>
+    <h4>飯類</h4><ul><li>麻油雞米糕</li><li>豬肉蛋炒飯</li></ul>
+    <h4>飲品</h4><ul><li>自製菊花茶</li></ul>
+    <div class="small">※ 以上為網路資料整理，完整菜單與價格尚未取得，請以現場為準。有菜單照片的話傳給我，我可以補上。</div>
+  </div>
+  <div class="box"><b>⏰ 時間提醒：</b>14:00 抓週派對開始，開車約 8–10 分鐘，建議 13:30 前離開。</div>
+</section>
+
+<!-- 抓周派對 -->
+<section class="view" id="v-party">
+  <header class="s"><div class="t">12/20（日）🕑 14:00–17:00</div><div class="n">陳沛當媽一週年-澄澄抓週大挑戰 🎈</div></header>
+  <div class="box">
+    <h3>📍 地點</h3>
+    <a class="addr" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=22.9858619,120.1916839"><span>347 星球工作室（點擊開啟地圖）</span>702 臺南市南區文華里金華路二段 347 號 2 樓</a>
+    <div style="color:var(--green);font-weight:700">🅿️ 停車：路邊停車</div>
+  </div>
+  <div class="box">
+    <h3>✨ 到場小提醒</h3>
+    <div class="tip"><span>👕</span><div>歡迎穿<b>米白</b>或<b>藍</b>色系衣服</div></div>
+    <div class="tip"><span>🧦</span><div>室內需<b>脫鞋</b>，請大家穿著襪子喔！</div></div>
+  </div>
+  <div class="box">
+    <h3>🥤 我們自己點的飲料</h3>
+    <div class="dk"><span class="w">雁淳</span><div class="v">青檸香茶<small>一分・去冰</small></div></div>
+    <div class="dk"><span class="w">小嫺</span><div class="v">柳丁綠茶<small>微糖・去冰</small></div></div>
+    <div class="dk"><span class="w">阿晴</span><div class="v">桂香原片青<small>一分・去冰</small></div></div>
+    <div class="dk"><span class="w">ㄧㄌ</span><div class="v">決明大麥<small>無糖・去冰</small><br>仙草凍奶<small>微糖・微冰</small></div></div>
+    <div class="small">共 4 位・5 杯 🥤</div>
+  </div>
+  <div class="box">
+    <h3>🚗🚶 從添厚過來</h3>
+    <div class="row"><span>🚗 開車</span><b>約 2 公里・約 8–10 分鐘</b></div>
+    <div class="row"><span>🚶 走路</span><b>約 2 公里・約 25–30 分鐘</b></div>
+    <div class="small">※ 依兩地座標估算，實際以導航為準。
+      <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=22.9969473,120.2004723&destination=22.9858619,120.1916839&travelmode=driving">開車導航</a>｜<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=22.9969473,120.2004723&destination=22.9858619,120.1916839&travelmode=walking">步行導航</a></div>
+  </div>
+</section>
+
+<!-- 奇美 -->
+<section class="view" id="v-chimei">
+  <header class="s"><div class="t">12/20（日）✨ 派對結束後</div><div class="n">奇美聖誕週末 🎅</div></header>
+  <div class="box">
+    <h3>🎄 活動</h3>
+    抓週派對結束後，接著去奇美博物館的「世紀大派對」聖誕週末，有 13 米高藍金聖誕樹、異國美食市集、聖誕大舞會與戶外星光電影。
+  </div>
+  <div class="box">
+    <h3>📍 地點與時間</h3>
+    <a class="addr" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%A5%87%E7%BE%8E%E5%8D%9A%E7%89%A9%E9%A4%A8"><span>奇美博物館（點擊開啟地圖）</span>台南市仁德區文華路二段 66 號</a>
+    <div class="row"><span>🕑 12/20（日）</span><b>14:00–22:00</b></div>
+    <div class="row"><span>🌲 聖誕樹點燈</span><b>17:30 起</b></div>
+    <div class="small">※ 各媒體報導的時間略有出入，以奇美博物館官網為準。</div>
+  </div>
+  <div class="box">
+    <h3>🎟️ 票券與票價</h3>
+    <div class="ok">✅ 已購買預售票（KKday）・使用日期 12/20</div>
+    <div class="small" style="margin:0 0 8px">票券：2026 奇美博物館聖誕週末活動預售票。QR Code 請在 KKday App 或截圖中出示。</div>
+    <div class="row"><span>預售票</span><b>300 元</b></div>
+    <div class="row"><span>12 歲以下</span><b>持證件免費</b></div>
+    <div class="small">入園即需購票；憑活動票可免費看常設展。</div>
+  </div>
+  <div class="box">
+    <h3>🎭 12/20 晚間節目（17:00 後）</h3>
+    <div class="row"><span>17:30</span><b>13 米藍金聖誕樹點燈</b></div>
+    <div class="row"><span>17:45–18:15</span><b>搖擺爵士派對（館內大廳）</b></div>
+    <div class="row"><span>18:00–19:38</span><b>戶外星光電影《聖誕快遞》</b></div>
+    <div class="row"><span>18:15–18:45</span><b>廣場聖誕大舞會（繆思廣場）</b></div>
+    <div class="row"><span>19:00–19:30</span><b>歡樂跨界派對夜（館內大廳）</b></div>
+    <div class="row"><span>19:30</span><b>動物廳「王者之姿」導覽</b></div>
+    <div class="row"><span>20:00–21:38</span><b>戶外電影《博物館驚魂夜 3》</b></div>
+    <div class="row"><span>20:15–20:45</span><b>浪漫聖誕鋼琴／聖誕老公公見面會</b></div>
+    <div class="small">※ 電影在奧林匹亞草坪放映；動物廳導覽約 40 分鐘，開始前 10 分鐘在 1 樓動物廳門口集合。節目可能調整，以官方公告為準。</div>
+  </div>
+  <div class="box">
+    <h3>🍗 美食市集（奧林匹亞草坪）</h3>
+    <div class="tip"><span>🍗</span><div>聖誕經典：<b>烤雞、肉桂捲、熱可可、熱紅酒</b></div></div>
+    <div class="tip"><span>🥨</span><div>歐式點心：<b>煙囪捲、吉拿棒、披薩、漢堡</b></div></div>
+    <div class="tip"><span>🌯</span><div>各國料理：<b>德國豬腳、沙威瑪、墨西哥捲</b></div></div>
+    <div class="tip"><span>🥗</span><div>也有多攤精緻<b>蔬食</b>可選</div></div>
+    <div class="small">市集 14:00–22:00，超過 100 攤。我沒查到客觀的「指定必吃攤位」排名，建議現場看哪攤排隊多，或先看官網攤位圖。</div>
+  </div>
+  <div class="box">
+    <h3>🗺️ 園區路線圖</h3>
+    <div class="small" style="margin:0 0 6px">「聖誕園區地圖」與「聖誕市集攤位地圖」都放在奇美博物館官網的活動頁，點下方按鈕即可查看。</div>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.chimeimuseum.org/event/6ad5dd0ae827d">🗺️ 查看官方園區地圖／攤位圖</a>
+  </div>
+  <div class="box">
+    <h3>🅿️ 停車資訊</h3>
+    <div class="tip"><span>1️⃣</span><div>館內原有<b>園區停車場</b></div></div>
+    <div class="tip"><span>2️⃣</span><div>備用：<b>文華路旁虎山停車場</b></div></div>
+    <div class="tip"><span>3️⃣</span><div>備用：<b>十鼓文創園區兩側停車場</b></div></div>
+    <div class="small">園區 P1 台一南、P2 台一北、P4 文賢可停小客車，活動期間計時收費：第 1 小時 40 元，之後每 30 分鐘 20 元，每日最高 240 元。備用停車場沿線有導引標誌，步行到會場約 10 分鐘。停車場額滿時請勿在出入口或路旁違規停等；活動期間可能彈性交通管制，請跟著現場指揮走。</div>
+  </div>
+  <div class="box">
+    <h3>🗺️ 從 347 星球工作室出發</h3>
+    <div class="row"><span>🚗 開車</span><b>約 10 公里・約 20–30 分鐘</b></div>
+    <div class="tip"><span>📍</span><div>347 星球工作室（派對結束）</div></div>
+    <div class="tip"><span>🚗</span><div>開車前往奇美博物館，跟著導航與現場導引標誌走</div></div>
+    <div class="tip"><span>🅿️</span><div>停園區停車場；滿了就停備用停車場</div></div>
+    <div class="tip"><span>🚶</span><div>備用停車場步行約 10 分鐘進場</div></div>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=22.9858619,120.1916839&destination=%E5%A5%87%E7%BE%8E%E5%8D%9A%E7%89%A9%E9%A4%A8&travelmode=driving">🗺️ 開啟路線圖（Google 地圖導航）</a>
+    <div class="small">※ 距離與時間為依位置粗估，活動期間車多可能更久，實際以導航為準，建議提早出發。</div>
+  </div>
+</section>
+
+</div>
+<nav><div>
+  <a href="#home" data-v="home"><i>🏠</i>總表</a>
+  <a href="#lunch" data-v="lunch"><i>🍽️</i>添厚</a>
+  <a href="#party" data-v="party"><i>🎈</i>派對</a>
+  <a href="#chimei" data-v="chimei"><i>🎄</i>奇美</a>
+</div></nav>
+<script>
+(function(){
+  var names=["home","lunch","party","chimei"];
+  function show(){
+    var h=(location.hash||"").replace("#","");
+    if(names.indexOf(h)<0)h="home";
+    names.forEach(function(n){
+      document.getElementById("v-"+n).classList.toggle("on",n===h);
+    });
+    var as=document.querySelectorAll("nav a");
+    for(var i=0;i<as.length;i++)as[i].classList.toggle("on",as[i].getAttribute("data-v")===h);
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show);
+  show();
+})();
+</script>
+</body>
+</html>
