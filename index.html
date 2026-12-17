@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>12/20 行程表</title>
-<meta name="claude:search" content="12月20日（日）一日行程手機網頁，有封面行程總覽（聖誕雪夜背景，附五位女生與一位抱著兒子的Q版插畫）和三個分頁：添厚午餐（含地址、推薦菜色、5人點餐建議與已知菜單）、澄澄抓週派對（14:00–17:00，穿搭與脫鞋提醒、自點飲料清單、地址與停車）、奇美聖誕週末（含活動時間、已購預售票、票價、晚間節目表、美食市集、園區地圖連結、停車與從派對地點出發的路線）。底部有分頁導覽，其餘分頁為聖誕紅綠配色。">
+<meta name="claude:search" content="12月20日（日）一日行程手機網頁，有封面行程總覽（聖誕雪夜背景，附五位女生與一位抱著兒子的Q版插畫，以及台中往返的高鐵時刻）和三個分頁：添厚午餐（含地址、推薦菜色、5人點餐建議與已知菜單）、澄澄抓週派對（14:00–17:00，穿搭與脫鞋提醒、自點飲料清單、地址與停車）、奇美聖誕週末（含活動時間、已購預售票、票價、晚間節目表、美食市集、園區地圖連結、停車與從派對地點出發的路線）。底部有分頁導覽，其餘分頁為聖誕紅綠配色。">
 <style>
 :root{
   box-sizing:border-box;
@@ -34,7 +34,13 @@ header.cover{position:relative;color:#fff;padding-bottom:12px;background-color:#
 .dc.l{left:16px}.dc.r{right:16px}
 header.cover .day{background:rgba(255,255,255,.22)}
 header.cover svg{display:block;width:100%;height:auto;margin-top:12px}
-header.s{padding:16px 12px;text-align:left}
+header.s{position:relative;overflow:hidden;text-align:left;color:#fff;padding:30px 72px 26px 16px;background-color:#143d2f;
+  background-image:radial-gradient(circle at 6px 7px,#ff5a5a 0 3px,transparent 3.6px),radial-gradient(circle at 6px 7px,#ffd54a 0 3px,transparent 3.6px),radial-gradient(circle at 6px 7px,#6fe3a0 0 3px,transparent 3.6px),linear-gradient(transparent 6px,rgba(255,255,255,.35) 6px 7px,transparent 7px),radial-gradient(circle,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle,rgba(255,255,255,.8) 0 1px,transparent 1.8px),linear-gradient(170deg,#0f3d2e,#1d5c44 60%,#8c2f39);
+  background-size:36px 14px,36px 14px,36px 14px,100% 14px,73px 61px,41px 47px,auto;
+  background-position:0 0,12px 0,24px 0,0 0,12px 8px,25px 30px,0 0;
+  background-repeat:repeat-x,repeat-x,repeat-x,no-repeat,repeat,repeat,no-repeat}
+header.s::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:12px;background:radial-gradient(ellipse at 50% 100%,#fff 0 62%,transparent 63%) 0 0/46px 12px repeat-x}
+.dc2{position:absolute;right:18px;top:34px;font-size:36px;line-height:1}
 header.s .t{font-size:13px;opacity:.9}
 header.s .n{font-size:24px;font-weight:800}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:14.5px}
@@ -82,6 +88,13 @@ nav div{display:flex;width:100%;max-width:480px}
 nav a{flex:1;text-align:center;padding:8px 2px 9px;font-size:11.5px;color:var(--sub);text-decoration:none;font-weight:600}
 nav a i{display:block;font-style:normal;font-size:20px;line-height:1.3}
 nav a.on{color:var(--red)}
+.tt{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0}
+.tt th,.tt td{padding:6px 4px;text-align:center;border-top:1px dashed var(--line)}
+.tt th{color:var(--sub);font-weight:600;font-size:12px;border-top:0}
+.tt td:first-child{color:var(--sub);font-size:12.5px}
+.box details{margin:4px 0}
+.box summary{cursor:pointer;font-weight:700;color:var(--green);padding:6px 0;font-size:14px}
+.lt{display:inline-block;margin-left:2px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;vertical-align:1px}
 footer{text-align:center;color:var(--sub);font-size:13px;margin-top:20px}
 </style>
 </head>
@@ -163,7 +176,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:20px}
   <div class="box d"><b>給大家的話：</b>我們直接約吃午餐，讓你們睡飽一點再出門玩 💤</div>
   <div class="tl">
     <a class="item" href="#lunch"><div class="time">🕛 12:00</div><div class="name">添厚・暖心聚餐 🍲</div><div class="desc">中西區新美街・含推薦菜色與菜單</div><span class="more">看詳情 ›</span></a>
-    <a class="item g" href="#party"><div class="time">🕑 14:00–17:00</div><div class="name">陳沛當媽一週年-澄澄抓週大挑戰 🎈</div><div class="desc">347 星球工作室・穿米白或藍色系</div><span class="more">看詳情 ›</span></a>
+    <a class="item g" href="#party"><div class="time">🕑 14:00–17:00</div><div class="name">陳沛當媽一週年-澄澄抓週大挑戰</div><div class="desc">347 星球工作室・穿米白或藍色系</div><span class="more">看詳情 ›</span></a>
     <a class="item o" href="#chimei"><div class="time">✨ 派對結束後</div><div class="name">奇美聖誕週末</div><div class="desc">已購買預售票 ✅・感受聖誕氣氛 🎅</div><span class="more">看詳情 ›</span></a>
   </div>
   <div class="box">
@@ -172,12 +185,48 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:20px}
     <div class="tip"><span>🧦</span><div>室內需<b>脫鞋</b>，請大家穿著襪子喔！</div></div>
     <div class="tip"><span>🅿️</span><div>抓週場地附近為路邊停車</div></div>
   </div>
+  <div class="box">
+    <h3>🚄 高鐵時刻（12/20 日・台中往返）</h3>
+    <details open><summary>去程：台中 → 台南（11 點前後抵達，趕 12:00 添厚午餐）</summary>
+<table class="tt"><tr><th>車次</th><th>台中發</th><th>台南抵</th><th>車程</th></tr>
+<tr><td>0805</td><td>08:17</td><td><b>09:13</b></td><td>56 分</td></tr>
+<tr><td>0205</td><td>08:40</td><td><b>09:18</b></td><td>38 分</td></tr>
+<tr><td>0609</td><td>08:48</td><td><b>09:33</b></td><td>45 分</td></tr>
+<tr><td>0809</td><td>09:17</td><td><b>10:13</b></td><td>56 分</td></tr>
+<tr><td>0207</td><td>09:20</td><td><b>09:58</b></td><td>38 分</td></tr>
+<tr><td>0613</td><td>09:25</td><td><b>10:07</b></td><td>42 分</td></tr>
+<tr><td>1209</td><td>09:40</td><td><b>10:18</b></td><td>38 分</td></tr>
+<tr><td>0615</td><td>09:48</td><td><b>10:33</b></td><td>45 分</td></tr>
+<tr><td>1307</td><td>09:54</td><td><b>10:47</b></td><td>53 分</td></tr>
+<tr><td>0813</td><td>10:17</td><td><b>11:13</b></td><td>56 分</td></tr>
+<tr><td>0619</td><td>10:25</td><td><b>11:07</b></td><td>42 分</td></tr>
+<tr><td>1213</td><td>10:40</td><td><b>11:18</b></td><td>38 分</td></tr>
+</table>
+    </details>
+    <details><summary>回程：台南 → 台中（奇美結束後，含末班車）</summary>
+<table class="tt"><tr><th>車次</th><th>台南發</th><th>台中抵</th><th>車程</th></tr>
+<tr><td>0672</td><td>18:13</td><td><b>19:00</b></td><td>47 分</td></tr>
+<tr><td>0850</td><td>18:41</td><td><b>19:36</b></td><td>55 分</td></tr>
+<tr><td>0676</td><td>18:48</td><td><b>19:32</b></td><td>44 分</td></tr>
+<tr><td>0678</td><td>19:13</td><td><b>20:00</b></td><td>47 分</td></tr>
+<tr><td>0854</td><td>19:41</td><td><b>20:36</b></td><td>55 分</td></tr>
+<tr><td>0684</td><td>20:13</td><td><b>21:00</b></td><td>47 分</td></tr>
+<tr><td>0858</td><td>20:41</td><td><b>21:36</b></td><td>55 分</td></tr>
+<tr><td>0862</td><td>21:44</td><td><b>22:40</b></td><td>56 分</td></tr>
+<tr><td>0696</td><td>22:11</td><td><b>22:59</b></td><td>48 分</td></tr>
+<tr><td>0294</td><td>22:23</td><td><b>23:03</b></td><td>40 分</td></tr>
+<tr><td>0598 <span class="lt">末班</span></td><td>23:08</td><td><b>23:59</b></td><td>51 分</td></tr>
+</table>
+    </details>
+    <div class="small">※ 去程只列 12/20（週日）有行駛、台中出發的班次，回程只列每日行駛的班次，車程越短代表停靠站越少。部分班次的中途站時間，是依同車種每小時相同的停靠模式推算。回程已含到台中的末班車 0598（僅開至台中），0294 為直達車。時刻整理自第三方彙整的常態時刻表，如有加班車或調整，請以<a target="_blank" rel="noopener" href="https://www.thsrc.com.tw/">台灣高鐵官網</a>或 T-EX App 為準。</div>
+    <div class="small">※ 添厚 12:00 用餐，從台南高鐵站出發到市區預估約 30 分鐘，建議預留 30–40 分鐘，並以導航為準。回程從奇美博物館到台南高鐵站，也請預留 30–40 分鐘，並提早到站取票。</div>
+  </div>
   <footer>祝大家玩得開心 ❤️</footer>
 </section>
 
 <!-- 添厚 -->
 <section class="view" id="v-lunch">
-  <header class="s"><div class="t">12/20（日）🕛 12:00</div><div class="n">添厚・暖心聚餐 🍲</div></header>
+  <header class="s"><span class="dc2">🎁</span><div class="t">12/20（日）🕛 12:00</div><div class="n">添厚・暖心聚餐 🍲</div></header>
   <div class="box">
     <h3>📍 店家資訊</h3>
     <a class="addr" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=22.9969473,120.2004723"><span>地址（點擊開啟地圖）</span>700 臺南市中西區赤嵌里新美街 125 巷 3 號</a>
@@ -213,7 +262,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:20px}
 
 <!-- 抓周派對 -->
 <section class="view" id="v-party">
-  <header class="s"><div class="t">12/20（日）🕑 14:00–17:00</div><div class="n">陳沛當媽一週年-澄澄抓週大挑戰 🎈</div></header>
+  <header class="s"><span class="dc2">⛄</span><div class="t">12/20（日）🕑 14:00–17:00</div><div class="n">陳沛當媽一週年-澄澄抓週大挑戰</div></header>
   <div class="box">
     <h3>📍 地點</h3>
     <a class="addr" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=22.9858619,120.1916839"><span>347 星球工作室（點擊開啟地圖）</span>702 臺南市南區文華里金華路二段 347 號 2 樓</a>
@@ -243,7 +292,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:20px}
 
 <!-- 奇美 -->
 <section class="view" id="v-chimei">
-  <header class="s"><div class="t">12/20（日）✨ 派對結束後</div><div class="n">奇美聖誕週末 🎅</div></header>
+  <header class="s"><span class="dc2">🎄</span><div class="t">12/20（日）✨ 派對結束後</div><div class="n">奇美聖誕週末 🎅</div></header>
   <div class="box">
     <h3>🎄 活動</h3>
     抓週派對結束後，接著去奇美博物館的「世紀大派對」聖誕週末，有 13 米高藍金聖誕樹、異國美食市集、聖誕大舞會與戶外星光電影。
